@@ -19,6 +19,17 @@ app.get("/escolas", (req, res) => {
   res.json(escolas);
 });
 
+app.get("/escolas/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const escola = escolas.find((item) => item.id === id);
+
+  if (!escola) {
+    return res.status(404).json({ erro: "Escola não encontrada" });
+  }
+
+  return res.json(escola);
+});
+
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
