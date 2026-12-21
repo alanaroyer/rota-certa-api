@@ -30,6 +30,23 @@ app.get("/escolas/:id", (req, res) => {
   return res.json(escola);
 });
 
+app.post("/escolas", (req, res) => {
+  const { nome } = req.body;
+
+  if (!nome) {
+    return res.status(400).json({ erro: "O nome da escola é obrigatório" });
+  }
+
+  const novaEscola = {
+    id: escolas.length + 1,
+    nome,
+  };
+
+  escolas.push(novaEscola);
+
+  return res.status(201).json(novaEscola);
+});
+
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
