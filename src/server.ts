@@ -11,6 +11,31 @@ const escolas = [
   { id: 4, nome: "Creche" },
 ];
 
+const alunos = [
+  {
+    id: 1,
+    nome: "Aluno Exemplo Um",
+    escolaId: 1,
+    responsavel: "Responsável Exemplo",
+    telefoneResponsavel: "54999990001",
+    turno: "manha",
+    valorMensalidade: 250,
+    dataInicio: "2026-02-04",
+    status: "ativo",
+  },
+  {
+    id: 2,
+    nome: "Aluno Exemplo Dois",
+    escolaId: 2,
+    responsavel: "Responsável Exemplo",
+    telefoneResponsavel: "54999990001",
+    turno: "tarde",
+    valorMensalidade: 230,
+    dataInicio: "2026-02-18",
+    status: "ativo",
+  },
+];
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok", servico: "rota-certa-api" });
 });
@@ -77,6 +102,21 @@ app.delete("/escolas/:id", (req, res) => {
   escolas.splice(indice, 1);
 
   return res.status(204).send();
+});
+
+app.get("/alunos", (req, res) => {
+  res.json(alunos);
+});
+
+app.get("/alunos/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const aluno = alunos.find((item) => item.id === id);
+
+  if (!aluno) {
+    return res.status(404).json({ erro: "Aluno não encontrado" });
+  }
+
+  return res.json(aluno);
 });
 
 app.listen(port, () => {
