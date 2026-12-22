@@ -47,6 +47,38 @@ app.post("/escolas", (req, res) => {
   return res.status(201).json(novaEscola);
 });
 
+app.put("/escolas/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const { nome } = req.body;
+
+  if (!nome) {
+    return res.status(400).json({ erro: "O nome da escola é obrigatório" });
+  }
+
+  const escola = escolas.find((item) => item.id === id);
+
+  if (!escola) {
+    return res.status(404).json({ erro: "Escola não encontrada" });
+  }
+
+  escola.nome = nome;
+
+  return res.json(escola);
+});
+
+app.delete("/escolas/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const indice = escolas.findIndex((item) => item.id === id);
+
+  if (indice === -1) {
+    return res.status(404).json({ erro: "Escola não encontrada" });
+  }
+
+  escolas.splice(indice, 1);
+
+  return res.status(204).send();
+});
+
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
