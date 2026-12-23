@@ -119,6 +119,46 @@ app.get("/alunos/:id", (req, res) => {
   return res.json(aluno);
 });
 
+app.post("/alunos", (req, res) => {
+  const {
+    nome,
+    escolaId,
+    responsavel,
+    telefoneResponsavel,
+    turno,
+    valorMensalidade,
+    dataInicio,
+  } = req.body;
+
+  if (!nome || !escolaId || !responsavel || !valorMensalidade || !dataInicio) {
+    return res.status(400).json({
+      erro: "Nome, escola, responsável, mensalidade e data de início são obrigatórios",
+    });
+  }
+
+  const escola = escolas.find((item) => item.id === escolaId);
+
+  if (!escola) {
+    return res.status(400).json({ erro: "Escola informada não existe" });
+  }
+
+  const novoAluno = {
+    id: alunos.length + 1,
+    nome,
+    escolaId,
+    responsavel,
+    telefoneResponsavel,
+    turno,
+    valorMensalidade,
+    dataInicio,
+    status: "ativo",
+  };
+
+  alunos.push(novoAluno);
+
+  return res.status(201).json(novoAluno);
+});
+
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
