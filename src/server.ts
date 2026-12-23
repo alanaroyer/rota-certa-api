@@ -159,6 +159,58 @@ app.post("/alunos", (req, res) => {
   return res.status(201).json(novoAluno);
 });
 
+app.put("/alunos/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const aluno = alunos.find((item) => item.id === id);
+
+  if (!aluno) {
+    return res.status(404).json({ erro: "Aluno não encontrado" });
+  }
+
+  const {
+    nome,
+    escolaId,
+    responsavel,
+    telefoneResponsavel,
+    turno,
+    valorMensalidade,
+    dataInicio,
+    status,
+  } = req.body;
+
+  if (escolaId) {
+    const escola = escolas.find((item) => item.id === escolaId);
+
+    if (!escola) {
+      return res.status(400).json({ erro: "Escola informada não existe" });
+    }
+  }
+
+  if (nome) aluno.nome = nome;
+  if (escolaId) aluno.escolaId = escolaId;
+  if (responsavel) aluno.responsavel = responsavel;
+  if (telefoneResponsavel) aluno.telefoneResponsavel = telefoneResponsavel;
+  if (turno) aluno.turno = turno;
+  if (valorMensalidade) aluno.valorMensalidade = valorMensalidade;
+  if (dataInicio) aluno.dataInicio = dataInicio;
+  if (status) aluno.status = status;
+
+  return res.json(aluno);
+});
+
+app.delete("/alunos/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const indice = alunos.findIndex((item) => item.id === id);
+
+  if (indice === -1) {
+    return res.status(404).json({ erro: "Aluno não encontrado" });
+  }
+
+  alunos.splice(indice, 1);
+
+  return res.status(204).send();
+});
+
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
