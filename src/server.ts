@@ -244,6 +244,38 @@ app.get("/mensalidades", (req, res) => {
   res.json(mensalidades);
 });
 
+app.put("/mensalidades/:id/pagar", (req, res) => {
+  const id = Number(req.params.id);
+  const mensalidade = mensalidades.find((item) => item.id === id);
+
+  if (!mensalidade) {
+    return res.status(404).json({ erro: "Mensalidade não encontrada" });
+  }
+
+  mensalidade.status = "paga";
+
+  return res.json(mensalidade);
+});
+
+app.get("/responsaveis/:telefone/total", (req, res) => {
+  const telefone = req.params.telefone;
+  const alunosDaFamilia = alunos.filter(
+    (item) => item.telefoneResponsavel === telefone
+  );
+
+  const total = alunosDaFamilia.reduce(
+    (soma, aluno) => soma + aluno.valorMensalidade,
+    0
+  );
+
+  return res.json({
+    responsavel: alunosDaFamilia[0]?.responsavel,
+    telefoneResponsavel: telefone,
+    quantidadeAlunos: alunosDaFamilia.length,
+    totalMensalidades: total,
+  });
+});
+
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
