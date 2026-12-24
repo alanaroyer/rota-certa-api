@@ -36,6 +36,14 @@ const alunos = [
   },
 ];
 
+const mensalidades: {
+  id: number;
+  alunoId: number;
+  valor: number;
+  vencimento: string;
+  status: string;
+}[] = [];
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok", servico: "rota-certa-api" });
 });
@@ -209,6 +217,31 @@ app.delete("/alunos/:id", (req, res) => {
   alunos.splice(indice, 1);
 
   return res.status(204).send();
+});
+
+app.post("/alunos/:id/mensalidades", (req, res) => {
+  const id = Number(req.params.id);
+  const aluno = alunos.find((item) => item.id === id);
+
+  if (!aluno) {
+    return res.status(404).json({ erro: "Aluno não encontrado" });
+  }
+
+  const novaMensalidade = {
+    id: mensalidades.length + 1,
+    alunoId: aluno.id,
+    valor: aluno.valorMensalidade,
+    vencimento: aluno.dataInicio,
+    status: "pendente",
+  };
+
+  mensalidades.push(novaMensalidade);
+
+  return res.status(201).json(novaMensalidade);
+});
+
+app.get("/mensalidades", (req, res) => {
+  res.json(mensalidades);
 });
 
 app.listen(port, () => {
